@@ -1,0 +1,403 @@
+openapi: 3.0.0
+info:
+  title: AUSHADHI-NET API
+  description: National Drug Safety Intelligence Platform API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Development server
+
+paths:
+  /reports/draft:
+    post:
+      summary: Create a draft report
+      tags: [Reports]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DraftReportRequest'
+      responses:
+        '200':
+          description: Draft created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DraftReportResponse'
+
+  /reports/draft/{draftId}:
+    put:
+      summary: Update a draft report
+      tags: [Reports]
+      parameters:
+        - name: draftId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DraftReportRequest'
+      responses:
+        '200':
+          description: Draft updated successfully
+
+  /reports/submit:
+    post:
+      summary: Submit a final report
+      tags: [Reports]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitReportRequest'
+            example:
+              medicineId: "med_001"
+              medicineName: "Paracetamol 500mg"
+              problemDescription: "skin_rash"
+              problemStartDate: "2024-01-15"
+              severity: "moderate"
+              duration: "3"
+              durationUnit: "days"
+      responses:
+        '200':
+          description: Report submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubmitReportResponse'
+
+  /hospital/adr:
+    post:
+      summary: Submit hospital ADR report
+      tags: [Hospital]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HospitalADRRequest'
+      responses:
+        '200':
+          description: ADR report submitted successfully
+
+  /doctor/pending:
+    get:
+      summary: Get pending validations for doctor
+      tags: [Validations]
+      responses:
+        '200':
+          description: List of pending signals
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PendingSignal'
+
+  /validations:
+    post:
+      summary: Submit doctor validation
+      tags: [Validations]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValidationRequest'
+      responses:
+        '200':
+          description: Validation submitted successfully
+
+  /analytics/kpis:
+    get:
+      summary: Get KPI metrics
+      tags: [Analytics]
+      responses:
+        '200':
+          description: KPI data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KPIResponse'
+
+  /analytics/trends:
+    get:
+      summary: Get trend data
+      tags: [Analytics]
+      parameters:
+        - name: drugId
+          in: query
+          schema:
+            type: string
+        - name: region
+          in: query
+          schema:
+            type: string
+        - name: from
+          in: query
+          schema:
+            type: string
+        - name: to
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Trend data
+
+  /analytics/geo:
+    get:
+      summary: Get geographic distribution data
+      tags: [Analytics]
+      parameters:
+        - name: from
+          in: query
+          schema:
+            type: string
+        - name: to
+          in: query
+          schema:
+            type: string
+        - name: metric
+          in: query
+          schema:
+            type: string
+            enum: [reports, signals, validations]
+      responses:
+        '200':
+          description: Geographic data
+
+components:
+  schemas:
+    DraftReportRequest:
+      type: object
+      properties:
+        medicineId:
+          type: string
+        medicineName:
+          type: string
+        whyTaken:
+          type: string
+        duration:
+          type: string
+        durationUnit:
+          type: string
+          enum: [days, weeks, months]
+        stillTaking:
+          type: boolean
+        problemDescription:
+          type: string
+        problemStartDate:
+          type: string
+        severity:
+          type: string
+          enum: [mild, moderate, severe]
+        ageGroup:
+          type: string
+        gender:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+
+    DraftReportResponse:
+      type: object
+      properties:
+        draftId:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+
+    SubmitReportRequest:
+      type: object
+      required:
+        - medicineId
+        - medicineName
+        - problemDescription
+        - problemStartDate
+        - severity
+      properties:
+        medicineId:
+          type: string
+        medicineName:
+          type: string
+        whyTaken:
+          type: string
+        duration:
+          type: string
+        durationUnit:
+          type: string
+          enum: [days, weeks, months]
+        stillTaking:
+          type: boolean
+        problemDescription:
+          type: string
+        problemStartDate:
+          type: string
+        severity:
+          type: string
+          enum: [mild, moderate, severe]
+        ageGroup:
+          type: string
+        gender:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+
+    SubmitReportResponse:
+      type: object
+      properties:
+        reportId:
+          type: string
+        status:
+          type: string
+        message:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    HospitalADRRequest:
+      type: object
+      required:
+        - patientId
+        - medicineName
+        - adverseEvent
+        - eventStartDate
+        - severity
+        - reporterName
+      properties:
+        patientId:
+          type: string
+        patientAge:
+          type: string
+        patientGender:
+          type: string
+        medicineId:
+          type: string
+        medicineName:
+          type: string
+        dosage:
+          type: string
+        frequency:
+          type: string
+        route:
+          type: string
+        indication:
+          type: string
+        adverseEvent:
+          type: string
+        eventStartDate:
+          type: string
+        eventEndDate:
+          type: string
+        severity:
+          type: string
+          enum: [mild, moderate, severe, life_threatening]
+        outcome:
+          type: string
+        causality:
+          type: string
+        reporterName:
+          type: string
+        reporterDesignation:
+          type: string
+        hospitalId:
+          type: string
+
+    PendingSignal:
+      type: object
+      properties:
+        id:
+          type: string
+        drugName:
+          type: string
+        reportedIssue:
+          type: string
+        severityTrend:
+          type: string
+        regionsAffected:
+          type: integer
+        confidenceScore:
+          type: number
+        createdAt:
+          type: string
+
+    ValidationRequest:
+      type: object
+      required:
+        - signalId
+        - q1_observing
+        - q2_frequency_increase
+        - q3_plausibility
+        - q4_severity_observed
+      properties:
+        signalId:
+          type: string
+        q1_observing:
+          type: string
+          enum: [yes, no, unsure]
+        q2_frequency_increase:
+          type: string
+          enum: [none, mild, high]
+        q3_plausibility:
+          type: string
+          enum: [low, med, high]
+        q4_severity_observed:
+          type: string
+          enum: [mild, severe]
+        comment:
+          type: string
+
+    KPIResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            nationalSummary:
+              type: object
+              properties:
+                totalReports:
+                  type: integer
+                totalSignals:
+                  type: integer
+                validatedSignals:
+                  type: integer
+            sourceBreakdown:
+              type: object
+              properties:
+                citizen:
+                  type: integer
+                hospital:
+                  type: integer
+                social:
+                  type: integer
+            riskStatus:
+              type: object
+              properties:
+                high:
+                  type: integer
+                medium:
+                  type: integer
+                low:
+                  type: integer
+

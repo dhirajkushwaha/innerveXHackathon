@@ -1,0 +1,58 @@
+{
+  "user_report": {
+    "medicineId": "med_001",
+    "medicineName": "Paracetamol 500mg",
+    "whyTaken": "For fever and headache",
+    "duration": "3",
+    "durationUnit": "days",
+    "stillTaking": false,
+    "problemDescription": "skin_rash",
+    "problemStartDate": "2024-01-15",
+    "severity": "moderate",
+    "ageGroup": "25-35",
+    "gender": "female",
+    "city": "Mumbai",
+    "state": "maharashtra"
+  },
+  "hospital_adr": {
+    "patientId": "PAT-12345",
+    "patientAge": "45",
+    "patientGender": "male",
+    "medicineId": "med_002",
+    "medicineName": "Ibuprofen 400mg",
+    "dosage": "400mg",
+    "frequency": "twice_daily",
+    "route": "oral",
+    "indication": "Post-operative pain management",
+    "adverseEvent": "nausea",
+    "eventStartDate": "2024-01-20",
+    "eventEndDate": "2024-01-22",
+    "severity": "moderate",
+    "outcome": "recovered",
+    "causality": "probable",
+    "reporterName": "Dr. Priya Sharma",
+    "reporterDesignation": "Senior Resident",
+    "hospitalId": "hosp_001"
+  },
+  "signal_candidate_event": {
+    "event": "CANDIDATE_SIGNAL_CREATED",
+    "signalId": "signal_1705123456",
+    "drugId": "med_001",
+    "drugName": "Paracetamol 500mg",
+    "symptomId": "symptom_001",
+    "symptomName": "Skin Rash",
+    "confidenceScore": 0.78,
+    "reportCount": 12,
+    "regionsAffected": 3,
+    "severityTrend": "Increasing",
+    "features": {
+      "volume_24h": 12.0,
+      "source_weighted_volume": 9.5,
+      "avg_confidence": 0.82,
+      "doctor_agreement_fraction": 0.0,
+      "time_slope": 0.5
+    },
+    "timestamp": "2024-01-15T10:30:00Z"
+  }
+}
+

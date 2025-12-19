@@ -1,0 +1,14 @@
+{
+  "model_name": "aushadhi_net_models",
+  "serialized_file": "models/roberta_model.pt",
+  "model_file": "models/roberta_handler.py",
+  "handler": "text_classifier_handler",
+  "extra_files": "models/vocab.json,models/config.json",
+  "requirements_file": "requirements.txt",
+  "batch_size": 1,
+  "max_batch_delay": 100,
+  "response_timeout": 30,
+  "initial_workers": 1,
+  "max_workers": 4
+}
+
